@@ -20,7 +20,7 @@ function T(e) {
 		zoom: e.zoom
 	} : null;
 }
-// src/handles.ts
+// ../core/dist/handles.js
 var E = {
 	top: "t",
 	right: "r",
@@ -61,8 +61,21 @@ function O(e, t, n) {
 	});
 	return i ? a : e;
 }
+// src/handles.ts
+var k = {
+	top: "t",
+	right: "r",
+	bottom: "b",
+	left: "l"
+};
+function A(e) {
+	return D(e);
+}
+function j(e, t, n) {
+	return O(e, t, n);
+}
 // src/CanvasWorkbench.vue?vue&type=script&setup=true&lang.ts
-var k = { class: "canvas-workbench" }, A = /*#__PURE__*/ ((e, t) => {
+var M = { class: "canvas-workbench" }, N = /*#__PURE__*/ ((e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
@@ -125,7 +138,7 @@ var k = { class: "canvas-workbench" }, A = /*#__PURE__*/ ((e, t) => {
 		"viewport-change-end"
 	],
 	setup(o, { expose: y, emit: C }) {
-		let w = o, E = C, D = h(), A = p(null), j = !1, M = e({
+		let w = o, E = C, D = h(), O = p(null), k = !1, A = e({
 			get: () => w.nodes,
 			set: (e) => E("update:nodes", e)
 		}), N = e({
@@ -137,7 +150,7 @@ var k = { class: "canvas-workbench" }, A = /*#__PURE__*/ ((e, t) => {
 			return e;
 		});
 		function F(e) {
-			let t = A.value?.getInternalNode(e), n = t?.internals.userNode ?? w.nodes.find((t) => t.id === e);
+			let t = O.value?.getInternalNode(e), n = t?.internals.userNode ?? w.nodes.find((t) => t.id === e);
 			if (!n) return null;
 			let r = t ? t.internals.positionAbsolute : n.position ?? {
 				x: 0,
@@ -152,21 +165,21 @@ var k = { class: "canvas-workbench" }, A = /*#__PURE__*/ ((e, t) => {
 		}
 		function I() {
 			if (w.portMode !== "nearest") return;
-			let e = O(w.edges, F, w.portHandleIds);
+			let e = j(w.edges, F, w.portHandleIds);
 			e !== w.edges && E("update:edges", e);
 		}
 		g(() => [w.nodes, w.edges], () => I(), { immediate: !0 });
 		async function L(e) {
 			let t = T(w.loadViewport?.());
-			j = !0;
+			k = !0;
 			try {
 				t ? await e.setViewport({ ...t }) : w.autoFitOnInit && await e.fitView(w.fitViewOptions);
 			} finally {
-				await c(), j = !1;
+				await c(), k = !1;
 			}
 		}
 		function R(e) {
-			A.value = e, E("init", e), c(() => L(e));
+			O.value = e, E("init", e), c(() => L(e));
 		}
 		function z(e) {
 			I(), E("node-drag", e);
@@ -175,26 +188,26 @@ var k = { class: "canvas-workbench" }, A = /*#__PURE__*/ ((e, t) => {
 			I(), E("node-drag-stop", e);
 		}
 		function V(e) {
-			if (j) return;
+			if (k) return;
 			let t = T(e);
 			t && (w.saveViewport?.(t), E("viewport-change-end", t));
 		}
 		return y({
 			reassignNearestHandles: I,
 			fitView: function(e) {
-				return A.value?.fitView(e ?? w.fitViewOptions) ?? Promise.resolve(!1);
+				return O.value?.fitView(e ?? w.fitViewOptions) ?? Promise.resolve(!1);
 			},
 			setViewport: function(e) {
-				return A.value?.setViewport({ ...e }) ?? Promise.resolve(!1);
+				return O.value?.setViewport({ ...e }) ?? Promise.resolve(!1);
 			},
 			getViewport: function() {
-				let e = A.value?.getViewport?.();
+				let e = O.value?.getViewport?.();
 				return e ? T(e) : null;
 			},
-			getInstance: () => A.value
-		}), (e, o) => (u(), r("div", k, [a(m(S), {
-			nodes: M.value,
-			"onUpdate:nodes": o[0] ||= (e) => M.value = e,
+			getInstance: () => O.value
+		}), (e, o) => (u(), r("div", M, [a(m(S), {
+			nodes: A.value,
+			"onUpdate:nodes": o[0] ||= (e) => A.value = e,
 			edges: N.value,
 			"onUpdate:edges": o[1] ||= (e) => N.value = e,
 			"delete-key-code": w.deleteKeyCode,
@@ -238,4 +251,4 @@ var k = { class: "canvas-workbench" }, A = /*#__PURE__*/ ((e, t) => {
 		]), f(e.$slots, "overlay", {}, void 0, !0)]));
 	}
 }), [["__scopeId", "data-v-e9ab7acc"]]);
-export { A as CanvasWorkbench, E as DEFAULT_PORT_HANDLE_IDS, O as assignNearestEdgeHandles, D as resolvePortHandleIds };
+export { N as CanvasWorkbench, k as DEFAULT_PORT_HANDLE_IDS, j as assignNearestEdgeHandles, A as resolvePortHandleIds };

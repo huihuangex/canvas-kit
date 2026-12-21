@@ -8,3 +8,5 @@ dist/
 !packages/core/dist/**
 !packages/vue/dist/
 !packages/vue/dist/**
+!packages/react/dist/
+!packages/react/dist/**

@@ -1,0 +1,34 @@
+{
+  "name": "@huihuangex/canvas-react",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "canvas-kit React 画布壳，底层使用 @xyflow/react",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/index.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@huihuangex/canvas-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@xyflow/react": "^13.0.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}
