@@ -3,7 +3,7 @@
  * Integration: Vue / React 画布壳通过各自 handles.ts 薄包装调用，避免在框架包里重复实现最近端口规则。
  * Tech: 纯函数、无 DOM 依赖；Handle id 可由项目覆盖，没有变化的边保持原引用。
  */
-import { nearestCanvasPorts } from './ports';
+import { nearestCanvasPorts } from './ports.js';
 /** 默认四边 Handle id，与关系网 PersonNode 现有约定一致 */
 export const DEFAULT_PORT_HANDLE_IDS = {
     top: 't',
