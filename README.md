@@ -49,3 +49,18 @@ canvas-kit-pyqt @ git+https://github.com/huihuangex/canvas-kit.git@pyqt-v0.1.0#s
 - `packages/vue`、`packages/react` 打包时已内含 core 运行时逻辑，业务项目只需安装对应框架包，宿主提供框架与 xyflow 包。
 - `packages/core`、`packages/vue`、`packages/react` 的 `dist` 产物随仓库提交，供 Git 子目录依赖直接解析；改源码后先 `pnpm build` 再提交。
 - `packages/pyqt` 源码随仓库提交，PyQt 项目通过 `requirements.txt` 的 Git tag 子目录依赖安装，不在各项目复制一份画布实现。
+
+## 使用项目
+
+当前已实际接入本仓库的项目（仅列已接入的，有画布但未迁移的项目不计入）：
+
+| 项目 | 使用包 | 当前画布 |
+| --- | --- | --- |
+| `py-web-ai文字冒险` | `canvas-vue`、`canvas-core` | 世界地图、LangGraph、Storyline、Relationship |
+| `node-web-关系网系统` | `canvas-vue` | 关系网画布 |
+| `go-wails-跨域网络管理` | `canvas-react` | 跨域设备拓扑 |
+| `node-web-agentic视频管理` | `canvas-vue` | agentic 流程画布 |
+| `node-web-黑火企业管理系统` | `canvas-vue`、`canvas-core` | 部门思维导图 |
+| `py-qt-三国群英传面板` | `canvas-kit-pyqt` | Qt 地图画布 |
+
+版本以各项目自身的 `package.json` / `requirements.txt` 依赖声明为准。
