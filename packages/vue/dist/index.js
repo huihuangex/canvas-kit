@@ -1,44 +1,44 @@
-import { computed as e, createBlock as t, createCommentVNode as n, createElementBlock as r, createSlots as i, createVNode as a, defineComponent as o, guardReactiveProps as s, nextTick as c, normalizeProps as l, openBlock as u, renderList as d, renderSlot as f, shallowRef as p, unref as m, useSlots as h, watch as g, withCtx as _ } from "vue";
-import { Background as v, ConnectionMode as y, Controls as b, MiniMap as x, VueFlow as S } from "@xyflow/vue";
+import { computed as e, createBlock as t, createCommentVNode as n, createElementBlock as r, createSlots as i, createVNode as a, defineComponent as o, guardReactiveProps as s, mergeProps as c, nextTick as l, normalizeClass as u, normalizeProps as d, normalizeStyle as f, openBlock as p, renderList as m, renderSlot as h, shallowRef as g, unref as _, useAttrs as v, useSlots as y, watch as b, withCtx as x } from "vue";
+import { Background as S, ConnectionMode as C, Controls as w, MiniMap as T, VueFlow as E } from "@xyflow/vue";
 // ../core/dist/ports.js
-function C(e) {
+function D(e) {
 	return {
 		x: e.x + e.width / 2,
 		y: e.y + e.height / 2
 	};
 }
 // ../core/dist/viewport.js
-function w(e) {
+function O(e) {
 	if (typeof e != "object" || !e) return !1;
 	let t = e;
 	return typeof t.x == "number" && Number.isFinite(t.x) && typeof t.y == "number" && Number.isFinite(t.y) && typeof t.zoom == "number" && Number.isFinite(t.zoom) && t.zoom > 0;
 }
-function T(e) {
-	return w(e) ? {
+function k(e) {
+	return O(e) ? {
 		x: e.x,
 		y: e.y,
 		zoom: e.zoom
 	} : null;
 }
 // ../core/dist/handles.js
-var E = {
+var A = {
 	top: "t",
 	right: "r",
 	bottom: "b",
 	left: "l"
 };
-function D(e) {
+function j(e) {
 	return {
-		...E,
+		...A,
 		...e
 	};
 }
-function O(e, t, n) {
-	let r = D(n), i = !1, a = e.map((e) => {
+function M(e, t, n) {
+	let r = j(n), i = !1, a = e.map((e) => {
 		let n = t(e.source), a = t(e.target);
 		if (!n || !a) return e;
 		let { sourcePort: o, targetPort: s } = function(e, t) {
-			let n = C(e), r = C(t), i = r.x - n.x, a = r.y - n.y;
+			let n = D(e), r = D(t), i = r.x - n.x, a = r.y - n.y;
 			return Math.abs(i) >= Math.abs(a) ? i >= 0 ? {
 				sourcePort: "right",
 				targetPort: "left"
@@ -62,24 +62,25 @@ function O(e, t, n) {
 	return i ? a : e;
 }
 // src/handles.ts
-var k = {
+var N = {
 	top: "t",
 	right: "r",
 	bottom: "b",
 	left: "l"
 };
-function A(e) {
-	return D(e);
+function P(e) {
+	return j(e);
 }
-function j(e, t, n) {
-	return O(e, t, n);
+function F(e, t, n) {
+	return M(e, t, n);
 }
-// src/CanvasWorkbench.vue?vue&type=script&setup=true&lang.ts
-var M = { class: "canvas-workbench" }, N = /*#__PURE__*/ ((e, t) => {
+// src/CanvasWorkbench.vue
+var I = /*#__PURE__*/ ((e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
 })(/* @__PURE__ */ o({
+	inheritAttrs: !1,
 	__name: "CanvasWorkbench",
 	props: {
 		nodes: {},
@@ -90,7 +91,7 @@ var M = { class: "canvas-workbench" }, N = /*#__PURE__*/ ((e, t) => {
 			width: 160,
 			height: 48
 		}) },
-		connectionMode: { default: y.Loose },
+		connectionMode: { default: C.Loose },
 		connectionRadius: { default: 28 },
 		deleteKeyCode: { default: null },
 		showBackground: {
@@ -123,7 +124,10 @@ var M = { class: "canvas-workbench" }, N = /*#__PURE__*/ ((e, t) => {
 		saveViewport: {
 			type: Function,
 			default: void 0
-		}
+		},
+		backgroundProps: { default: () => ({}) },
+		controlsProps: { default: () => ({}) },
+		minimapProps: { default: () => ({}) }
 	},
 	emits: [
 		"update:nodes",
@@ -137,25 +141,28 @@ var M = { class: "canvas-workbench" }, N = /*#__PURE__*/ ((e, t) => {
 		"edge-click",
 		"viewport-change-end"
 	],
-	setup(o, { expose: y, emit: C }) {
-		let w = o, E = C, D = h(), O = p(null), k = !1, A = e({
-			get: () => w.nodes,
-			set: (e) => E("update:nodes", e)
-		}), N = e({
-			get: () => w.edges,
-			set: (e) => E("update:edges", e)
-		}), P = e(() => {
+	setup(o, { expose: C, emit: D }) {
+		let O = o, A = v(), j = e(() => {
+			let { class: e, style: t, ...n } = A;
+			return n;
+		}), M = D, N = y(), P = g(null), I = !1, L = e({
+			get: () => O.nodes,
+			set: (e) => M("update:nodes", e)
+		}), R = e({
+			get: () => O.edges,
+			set: (e) => M("update:edges", e)
+		}), z = e(() => {
 			let e = {};
-			for (let t of Object.keys(D)) (t.startsWith("node-") || t.startsWith("edge-")) && (e[t] = D[t]);
+			for (let t of Object.keys(N)) (t.startsWith("node-") || t.startsWith("edge-")) && (e[t] = N[t]);
 			return e;
 		});
-		function F(e) {
-			let t = O.value?.getInternalNode(e), n = t?.internals.userNode ?? w.nodes.find((t) => t.id === e);
+		function B(e) {
+			let t = P.value?.getInternalNode(e), n = t?.internals.userNode ?? O.nodes.find((t) => t.id === e);
 			if (!n) return null;
 			let r = t ? t.internals.positionAbsolute : n.position ?? {
 				x: 0,
 				y: 0
-			}, i = t?.measured.width ?? w.fallbackNodeSize.width, a = t?.measured.height ?? w.fallbackNodeSize.height;
+			}, i = t?.measured.width ?? O.fallbackNodeSize.width, a = t?.measured.height ?? O.fallbackNodeSize.height;
 			return {
 				x: r.x,
 				y: r.y,
@@ -163,92 +170,96 @@ var M = { class: "canvas-workbench" }, N = /*#__PURE__*/ ((e, t) => {
 				height: a
 			};
 		}
-		function I() {
-			if (w.portMode !== "nearest") return;
-			let e = j(w.edges, F, w.portHandleIds);
-			e !== w.edges && E("update:edges", e);
+		function V() {
+			if (O.portMode !== "nearest") return;
+			let e = F(O.edges, B, O.portHandleIds);
+			e !== O.edges && M("update:edges", e);
 		}
-		g(() => [w.nodes, w.edges], () => I(), { immediate: !0 });
-		async function L(e) {
-			let t = T(w.loadViewport?.());
-			k = !0;
+		b(() => [O.nodes, O.edges], () => V(), { immediate: !0 });
+		async function H(e) {
+			let t = k(O.loadViewport?.());
+			I = !0;
 			try {
-				t ? await e.setViewport({ ...t }) : w.autoFitOnInit && await e.fitView(w.fitViewOptions);
+				t ? await e.setViewport({ ...t }) : O.autoFitOnInit && await e.fitView(O.fitViewOptions);
 			} finally {
-				await c(), k = !1;
+				await l(), I = !1;
 			}
 		}
-		function R(e) {
-			O.value = e, E("init", e), c(() => L(e));
+		function U(e) {
+			P.value = e, M("init", e), l(() => H(e));
 		}
-		function z(e) {
-			I(), E("node-drag", e);
+		function W(e) {
+			V(), M("node-drag", e);
 		}
-		function B(e) {
-			I(), E("node-drag-stop", e);
+		function G(e) {
+			V(), M("node-drag-stop", e);
 		}
-		function V(e) {
-			if (k) return;
-			let t = T(e);
-			t && (w.saveViewport?.(t), E("viewport-change-end", t));
+		function K(e) {
+			if (I) return;
+			let t = k(e);
+			t && (O.saveViewport?.(t), M("viewport-change-end", t));
 		}
-		return y({
-			reassignNearestHandles: I,
+		return C({
+			reassignNearestHandles: V,
 			fitView: function(e) {
-				return O.value?.fitView(e ?? w.fitViewOptions) ?? Promise.resolve(!1);
+				return P.value?.fitView(e ?? O.fitViewOptions) ?? Promise.resolve(!1);
 			},
 			setViewport: function(e) {
-				return O.value?.setViewport({ ...e }) ?? Promise.resolve(!1);
+				return P.value?.setViewport({ ...e }) ?? Promise.resolve(!1);
 			},
 			getViewport: function() {
-				let e = O.value?.getViewport?.();
-				return e ? T(e) : null;
+				let e = P.value?.getViewport?.();
+				return e ? k(e) : null;
 			},
-			getInstance: () => O.value
-		}), (e, o) => (u(), r("div", M, [a(m(S), {
-			nodes: A.value,
-			"onUpdate:nodes": o[0] ||= (e) => A.value = e,
-			edges: N.value,
-			"onUpdate:edges": o[1] ||= (e) => N.value = e,
-			"delete-key-code": w.deleteKeyCode,
-			"connection-mode": w.connectionMode,
-			"connection-radius": w.connectionRadius,
-			onInit: R,
-			onNodeDrag: z,
-			onNodeDragStop: B,
-			onNodeClick: o[2] ||= (e) => E("node-click", e),
-			onPaneClick: o[3] ||= (e) => E("pane-click", e),
-			onConnect: o[4] ||= (e) => E("connect", e),
-			onEdgeClick: o[5] ||= (e) => E("edge-click", e),
-			onViewportChangeEnd: V
-		}, i({
-			default: _(() => [
-				w.showBackground ? (u(), t(m(v), {
+			getInstance: () => P.value
+		}), (e, o) => (p(), r("div", {
+			class: u(["canvas-workbench", _(A).class]),
+			style: f(_(A).style)
+		}, [a(_(E), c({
+			nodes: L.value,
+			"onUpdate:nodes": o[0] ||= (e) => L.value = e,
+			edges: R.value,
+			"onUpdate:edges": o[1] ||= (e) => R.value = e
+		}, j.value, {
+			"delete-key-code": O.deleteKeyCode,
+			"connection-mode": O.connectionMode,
+			"connection-radius": O.connectionRadius,
+			onInit: U,
+			onNodeDrag: W,
+			onNodeDragStop: G,
+			onNodeClick: o[2] ||= (e) => M("node-click", e),
+			onPaneClick: o[3] ||= (e) => M("pane-click", e),
+			onConnect: o[4] ||= (e) => M("connect", e),
+			onEdgeClick: o[5] ||= (e) => M("edge-click", e),
+			onViewportChangeEnd: K
+		}), i({
+			default: x(() => [
+				O.showBackground ? (p(), t(_(S), c({
 					key: 0,
-					variant: w.backgroundVariant,
-					gap: w.backgroundGap
-				}, null, 8, ["variant", "gap"])) : n("", !0),
-				w.showMiniMap ? (u(), t(m(x), {
+					variant: O.backgroundVariant,
+					gap: O.backgroundGap
+				}, O.backgroundProps), null, 16, ["variant", "gap"])) : n("", !0),
+				O.showMiniMap ? (p(), t(_(T), c({
 					key: 1,
 					pannable: "",
 					zoomable: ""
-				})) : n("", !0),
-				w.showControls ? (u(), t(m(b), {
+				}, O.minimapProps), null, 16)) : n("", !0),
+				O.showControls ? (p(), t(_(w), c({
 					key: 2,
-					position: w.controlsPosition
-				}, null, 8, ["position"])) : n("", !0)
+					position: O.controlsPosition
+				}, O.controlsProps), null, 16, ["position"])) : n("", !0)
 			]),
 			_: 2
-		}, [d(P.value, (t, n) => ({
+		}, [m(z.value, (t, n) => ({
 			name: n,
-			fn: _((t) => [f(e.$slots, n, l(s(t ?? {})), void 0, !0)])
-		}))]), 1032, [
+			fn: x((t) => [h(e.$slots, n, d(s(t ?? {})), void 0, !0)])
+		}))]), 1040, [
 			"nodes",
 			"edges",
 			"delete-key-code",
 			"connection-mode",
 			"connection-radius"
-		]), f(e.$slots, "overlay", {}, void 0, !0)]));
+		]), h(e.$slots, "overlay", {}, void 0, !0)], 6));
 	}
-}), [["__scopeId", "data-v-e9ab7acc"]]);
-export { N as CanvasWorkbench, k as DEFAULT_PORT_HANDLE_IDS, j as assignNearestEdgeHandles, A as resolvePortHandleIds };
+}), [["__scopeId", "data-v-75b0395f"]]);
+export { I as CanvasWorkbench, N as DEFAULT_PORT_HANDLE_IDS, F as assignNearestEdgeHandles, P as resolvePortHandleIds };

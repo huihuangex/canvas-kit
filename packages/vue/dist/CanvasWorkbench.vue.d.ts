@@ -36,6 +36,12 @@ type __VLS_Props = {
     loadViewport?: () => CanvasViewport | null | undefined;
     /** 视口变化结束后回调（程序化恢复期间不会触发） */
     saveViewport?: (viewport: CanvasViewport) => void;
+    /** 透传给 Background 的额外属性（color / size / lineWidth 等） */
+    backgroundProps?: Record<string, unknown>;
+    /** 透传给 Controls 的额外属性（showInteractive 等） */
+    controlsProps?: Record<string, unknown>;
+    /** 透传给 MiniMap 的额外属性（width / height / pannable 等） */
+    minimapProps?: Record<string, unknown>;
 };
 /** 端口模式为 nearest 时，把每条边重新挂到最近连接点；无变化不触发更新 */
 declare function reassignNearestHandles(): void;
@@ -105,6 +111,9 @@ declare const __VLS_base: import("vue").DefineComponent<__VLS_Props, {
     autoFitOnInit: boolean;
     loadViewport: () => CanvasViewport | null | undefined;
     saveViewport: (viewport: CanvasViewport) => void;
+    backgroundProps: Record<string, unknown>;
+    controlsProps: Record<string, unknown>;
+    minimapProps: Record<string, unknown>;
 }, {}, {}, {}, string, import("vue").ComponentProvideOptions, false, {}, any>;
 declare const __VLS_export: __VLS_WithSlots<typeof __VLS_base, __VLS_Slots>;
 declare const _default: typeof __VLS_export;

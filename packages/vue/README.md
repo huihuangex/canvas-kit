@@ -6,7 +6,8 @@ Vue 3 画布壳，底层使用 `@xyflow/vue 2.x`。
 
 - `CanvasWorkbench`：统一封装 VueFlow，接入视口恢复/保存防回写、节点/边 `v-model` 同步、最近端口 Handle 自动挂接、公共控件与 `node-*` / `edge-*` 插槽透传。
 - `assignNearestEdgeHandles` / `resolvePortHandleIds`：端口到 xyflow Handle 的纯函数映射，复用 `@huihuangex/canvas-core` 的最近端口算法。
-- 扩展 props：`portMode`、`portHandleIds`、`fallbackNodeSize`、`loadViewport`、`saveViewport`、`fitViewOptions` 等。
+- 扩展 props：`portMode`、`portHandleIds`、`fallbackNodeSize`、`loadViewport`、`saveViewport`、`fitViewOptions`、`backgroundProps`、`controlsProps`、`minimapProps`。
+- 未声明为 props/emits 的 VueFlow 配置与事件（如 `min-zoom`、`node-double-click`、`pane-context-menu`）通过 `$attrs` 透传给内部 VueFlow，复杂画布可保留自己的业务交互。
 
 ## 约定
 

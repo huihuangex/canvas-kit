@@ -6,7 +6,7 @@
  *              关系网为第一个消费者；后续项目通过 nodeTypes/persistence 扩展点接入。
  * Tech: Vue 3 <script setup> + @xyflow/vue 2.x；端口算法来自 @huihuangex/canvas-core。
  */
-import { computed, nextTick, shallowRef, useSlots, watch } from 'vue';
+import { computed, nextTick, shallowRef, useAttrs, useSlots, watch } from 'vue';
 import '@xyflow/vue/style.css';
 import { Background, ConnectionMode, Controls, MiniMap, VueFlow } from '@xyflow/vue';
 import type {
@@ -51,6 +51,12 @@ const props = withDefaults(defineProps<{
     loadViewport?: () => CanvasViewport | null | undefined;
     /** 视口变化结束后回调（程序化恢复期间不会触发） */
     saveViewport?: (viewport: CanvasViewport) => void;
+    /** 透传给 Background 的额外属性（color / size / lineWidth 等） */
+    backgroundProps?: Record<string, unknown>;
+    /** 透传给 Controls 的额外属性（showInteractive 等） */
+    controlsProps?: Record<string, unknown>;
+    /** 透传给 MiniMap 的额外属性（width / height / pannable 等） */
+    minimapProps?: Record<string, unknown>;
 }>(), {
     portMode: 'nearest',
     portHandleIds: undefined,
@@ -67,7 +73,19 @@ const props = withDefaults(defineProps<{
     fitViewOptions: () => ({ padding: 0.25, maxZoom: 1.2 }),
     autoFitOnInit: true,
     loadViewport: undefined,
-    saveViewport: undefined
+    saveViewport: undefined,
+    backgroundProps: () => ({}),
+    controlsProps: () => ({}),
+    minimapProps: () => ({})
+});
+
+// 组件没有声明为 props/emits 的 VueFlow 配置与事件（如 min-zoom、node-double-click、pane-context-menu）
+// 统一透传给内部 VueFlow；class/style 仍留在画布壳根节点，避免影响布局选择器。
+defineOptions({ inheritAttrs: false });
+const attrs = useAttrs();
+const flowAttrs = computed(() => {
+    const { class: _class, style: _style, ...rest } = attrs;
+    return rest;
 });
 
 const emit = defineEmits<{
@@ -194,10 +212,11 @@ defineExpose({
 </script>
 
 <template>
-    <div class="canvas-workbench">
+    <div class="canvas-workbench" :class="attrs.class" :style="attrs.style">
         <VueFlow
             v-model:nodes="modelNodes"
             v-model:edges="modelEdges"
+            v-bind="flowAttrs"
             :delete-key-code="props.deleteKeyCode"
             :connection-mode="props.connectionMode"
             :connection-radius="props.connectionRadius"
@@ -210,9 +229,18 @@ defineExpose({
             @edge-click="(event) => emit('edge-click', event)"
             @viewport-change-end="onViewportChangeEnd"
         >
-            <Background v-if="props.showBackground" :variant="props.backgroundVariant" :gap="props.backgroundGap" />
-            <MiniMap v-if="props.showMiniMap" pannable zoomable />
-            <Controls v-if="props.showControls" :position="props.controlsPosition" />
+            <Background
+                v-if="props.showBackground"
+                :variant="props.backgroundVariant"
+                :gap="props.backgroundGap"
+                v-bind="props.backgroundProps"
+            />
+            <MiniMap v-if="props.showMiniMap" pannable zoomable v-bind="props.minimapProps" />
+            <Controls
+                v-if="props.showControls"
+                :position="props.controlsPosition"
+                v-bind="props.controlsProps"
+            />
             <template v-for="(_, name) in forwardedSlots" :key="name" #[name]="slotProps">
                 <slot :name="name" v-bind="slotProps ?? {}" />
             </template>
