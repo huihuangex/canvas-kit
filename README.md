@@ -27,8 +27,8 @@ pnpm build
 业务项目通过 GitHub tag / commit 依赖本仓库，不使用本机绝对路径：
 
 ```json
-"@huihuangex/canvas-vue": "github:huihuangex/canvas-kit#v0.2.0&path:/packages/vue",
-"@huihuangex/canvas-react": "github:huihuangex/canvas-kit#v0.2.0&path:/packages/react"
+"@huihuangex/canvas-vue": "github:huihuangex/canvas-kit#v0.3.1&path:/packages/vue",
+"@huihuangex/canvas-react": "github:huihuangex/canvas-kit#v0.3.1&path:/packages/react"
 ```
 
 - 入口文件需引入一次对应样式：`@huihuangex/canvas-vue/style.css` 或 `@huihuangex/canvas-react/style.css`。
