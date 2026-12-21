@@ -11,6 +11,7 @@ Vue 3 画布壳，底层使用 `@xyflow/vue 2.x`。
 ## 约定
 
 - 项目内多画布必须通过同一个 `CanvasWorkbench` 入口接入，业务面板不得直接 import `@xyflow/vue`。
+- 入口需引一次样式：`import '@huihuangex/canvas-vue/style.css';`（含 VueFlow 基础样式与画布壳布局）。
 - 项目只负责节点/边数据、节点插槽内容和业务事件；视口、缩放、端口挂接由本包统一处理。
 
 后续接入项目时再按实际需求增加布局、主题 token、菜单和撤销扩展点，不在没有消费者时提前抽象。
