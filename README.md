@@ -6,8 +6,8 @@
 
 ```text
 packages/
-  core/    # 纯 TS、零框架依赖：端口/边路由、缩放、拖拽计算
-  vue/     # Vue 3 画布壳（待关系网样板迁移时落地）
+  core/    # 纯 TS、零框架依赖：端口/边路由、缩放、拖拽、视口校验
+  vue/     # Vue 3 统一画布壳 CanvasWorkbench（自包含产物）
   react/   # React 画布壳（待跨域网络管理接入时落地）
 ```
 
@@ -24,8 +24,11 @@ pnpm build
 
 ## 消费方式
 
-各业务项目通过 GitHub tag 依赖本仓库，不要用本机绝对路径：
+业务项目通过 GitHub tag / commit 依赖本仓库，不使用本机绝对路径：
 
 ```json
-"@huihuangex/canvas-core": "github:huihuangex/canvas-kit#v0.1.0"
+"@huihuangex/canvas-vue": "github:huihuangex/canvas-kit#v0.1.0&path:/packages/vue"
 ```
+
+- `packages/vue` 打包时已内含 core 运行时逻辑，业务项目只需安装 `@huihuangex/canvas-vue`，宿主提供 `vue` 与 `@xyflow/vue`。
+- `packages/core`、`packages/vue` 的 `dist` 产物随仓库提交，供 Git 子目录依赖直接解析；改源码后先 `pnpm build` 再提交。

@@ -3,7 +3,8 @@
  * Integration: CanvasWorkbench 在 portMode='nearest' 时调用；Vue/React 壳共用语义，项目只提供 Handle id 映射。
  * Tech: 纯函数、无 DOM 依赖；getRect 由画布壳提供（可读取引擎内部实测尺寸或节点兜底尺寸）。
  */
-import { nearestCanvasPorts, type CanvasPort, type CanvasRect } from '@huihuangex/canvas-core';
+import { nearestCanvasPorts } from '@huihuangex/canvas-core';
+import type { CanvasPort, CanvasRect } from './types';
 
 export type PortHandleIds = Record<CanvasPort, string>;
 

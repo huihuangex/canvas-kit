@@ -6,3 +6,4 @@ export {
     resolvePortHandleIds
 } from './handles';
 export type { HandleAssignableEdge, PortHandleIds } from './handles';
+export type { CanvasPort, CanvasRect, CanvasViewport } from './types';

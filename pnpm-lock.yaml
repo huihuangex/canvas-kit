@@ -40,15 +40,16 @@ importers:
 
   packages/vue:
     dependencies:
-      '@huihuangex/canvas-core':
-        specifier: workspace:*
-        version: link:../core
       '@xyflow/vue':
         specifier: ^2.0.3
         version: 2.1.0(@vue/reactivity@3.5.48)(vue@3.5.48(typescript@5.9.3))
       vue:
         specifier: ^3.5.0
         version: 3.5.48(typescript@5.9.3)
+    devDependencies:
+      '@huihuangex/canvas-core':
+        specifier: workspace:*
+        version: link:../core
 
 packages:
 

@@ -19,7 +19,8 @@ import type {
     Viewport,
     VueFlowInstance
 } from '@xyflow/vue';
-import { normalizeCanvasViewport, type CanvasRect, type CanvasViewport } from '@huihuangex/canvas-core';
+import { normalizeCanvasViewport } from '@huihuangex/canvas-core';
+import type { CanvasRect, CanvasViewport } from './types';
 import { assignNearestEdgeHandles, type PortHandleIds } from './handles';
 
 export type CanvasPortMode = 'nearest' | 'fixed-lr' | 'semantic';
