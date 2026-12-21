@@ -189,6 +189,35 @@ export function routeCanvasPortEdge(
     };
 }
 
+/**
+ * 边末端箭头三角形的 SVG path：按曲线终点切线方向回退绘制，避免依赖全局 marker id（多画布共存不冲突）。
+ * 返回 `M tip L base+p L base-p Z`，tip 即 route.end。
+ */
+export function portEdgeArrowPath(
+    route: CanvasPortEdgeRoute,
+    options: { length?: number; halfWidth?: number } = {}
+): string {
+    const length = options.length ?? 9;
+    const halfWidth = options.halfWidth ?? 3;
+    let dx = route.end.x - route.c2.x;
+    let dy = route.end.y - route.c2.y;
+    let len = Math.hypot(dx, dy);
+    if (len < 1e-6) {
+        dx = route.end.x - route.start.x;
+        dy = route.end.y - route.start.y;
+        len = Math.hypot(dx, dy);
+    }
+    if (len < 1e-6) return '';
+    const ux = dx / len;
+    const uy = dy / len;
+    const baseX = route.end.x - ux * length;
+    const baseY = route.end.y - uy * length;
+    const px = -uy * halfWidth;
+    const py = ux * halfWidth;
+    const fmt = (value: number): number => Math.round(value * 100) / 100;
+    return `M ${fmt(route.end.x)} ${fmt(route.end.y)} L ${fmt(baseX + px)} ${fmt(baseY + py)} L ${fmt(baseX - px)} ${fmt(baseY - py)} Z`;
+}
+
 /** 边标签位置：纵向边放曲线右侧避让线条，横向/斜向边放中点上侧 */
 export function portEdgeLabelPoint(
     route: CanvasPortEdgeRoute,

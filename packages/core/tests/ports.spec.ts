@@ -7,6 +7,7 @@ import {
     canvasPortAnchor,
     cubicPointAt,
     nearestCanvasPorts,
+    portEdgeArrowPath,
     portEdgeLabelPoint,
     rectCenter,
     rectFromCenter,
@@ -83,6 +84,14 @@ describe('routeCanvasPortEdge 公共路径生成', () => {
         expect(portEdgeLabelPoint(vertical).x).toBeGreaterThan(vertical.mid.x);
         expect(portEdgeLabelPoint(horizontal).y).toBeLessThan(horizontal.mid.y);
         expect(portEdgeLabelPoint(horizontal, { horizontalOffsetY: -6 }).y).toBeCloseTo(horizontal.mid.y - 6, 5);
+    });
+
+    it('portEdgeArrowPath：箭头尖端落在终点，退化为零长度边时返回空串', () => {
+        const route = routeCanvasPortEdge(rect(0, 0), rect(300, 0));
+        const arrow = portEdgeArrowPath(route);
+        expect(arrow).toMatch(/^M [-\d.]+ [-\d.]+ L [-\d.]+ [-\d.]+ L [-\d.]+ [-\d.]+ Z$/);
+        expect(arrow.startsWith(`M ${route.end.x} ${route.end.y} L`)).toBe(true);
+        expect(portEdgeArrowPath({ ...route, start: { x: 1, y: 1 }, end: { x: 1, y: 1 }, c2: { x: 1, y: 1 } })).toBe('');
     });
 });
 

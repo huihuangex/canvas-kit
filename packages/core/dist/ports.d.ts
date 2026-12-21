@@ -70,6 +70,14 @@ export declare function cubicPointAt(start: CanvasPoint, c1: CanvasPoint, c2: Ca
  * - bend 沿弦法线平移两个控制点，双向边分别反向调用即得到对称两条弧线。
  */
 export declare function routeCanvasPortEdge(from: CanvasRect, to: CanvasRect, options?: RouteCanvasPortEdgeOptions): CanvasPortEdgeRoute;
+/**
+ * 边末端箭头三角形的 SVG path：按曲线终点切线方向回退绘制，避免依赖全局 marker id（多画布共存不冲突）。
+ * 返回 `M tip L base+p L base-p Z`，tip 即 route.end。
+ */
+export declare function portEdgeArrowPath(route: CanvasPortEdgeRoute, options?: {
+    length?: number;
+    halfWidth?: number;
+}): string;
 /** 边标签位置：纵向边放曲线右侧避让线条，横向/斜向边放中点上侧 */
 export declare function portEdgeLabelPoint(route: CanvasPortEdgeRoute, options?: {
     verticalOffsetX?: number;
