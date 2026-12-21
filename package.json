@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "跨项目 Web 2D 画布公共层：纯逻辑核心 + Vue/React 画布壳",
+  "description": "跨项目 2D 画布公共层：纯逻辑核心 + Vue/React/PyQt 画布壳",
   "packageManager": "pnpm@11.3.0",
   "scripts": {
     "build": "pnpm -r build",
