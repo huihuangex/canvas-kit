@@ -37,6 +37,10 @@ export interface RouteCanvasPortEdgeOptions {
     curveMax?: number;
     /** 沿起终点连线的法线方向额外偏移控制点，用于双向关系弧线左右/上下错开 */
     bend?: number;
+    /** 固定起点端口（如思维导图始终右→左）；未传按最近端口自动选择 */
+    sourcePort?: CanvasPort;
+    /** 固定终点端口（如思维导图始终右→左）；未传按最近端口自动选择 */
+    targetPort?: CanvasPort;
 }
 
 export interface CanvasPortEdgeRoute {
@@ -135,7 +139,9 @@ export function routeCanvasPortEdge(
     to: CanvasRect,
     options: RouteCanvasPortEdgeOptions = {}
 ): CanvasPortEdgeRoute {
-    const { sourcePort, targetPort } = nearestCanvasPorts(from, to);
+    const nearest = nearestCanvasPorts(from, to);
+    const sourcePort = options.sourcePort ?? nearest.sourcePort;
+    const targetPort = options.targetPort ?? nearest.targetPort;
     const start = canvasPortAnchor(from, sourcePort);
     const end = canvasPortAnchor(to, targetPort);
 

@@ -1,6 +1,6 @@
 {
   "name": "@huihuangex/canvas-core",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "type": "module",
   "description": "canvas-kit 纯逻辑核心：端口/边路由、缩放与拖拽计算",

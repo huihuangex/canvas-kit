@@ -32,6 +32,10 @@ export interface RouteCanvasPortEdgeOptions {
     curveMax?: number;
     /** 沿起终点连线的法线方向额外偏移控制点，用于双向关系弧线左右/上下错开 */
     bend?: number;
+    /** 固定起点端口（如思维导图始终右→左）；未传按最近端口自动选择 */
+    sourcePort?: CanvasPort;
+    /** 固定终点端口（如思维导图始终右→左）；未传按最近端口自动选择 */
+    targetPort?: CanvasPort;
 }
 export interface CanvasPortEdgeRoute {
     sourcePort: CanvasPort;

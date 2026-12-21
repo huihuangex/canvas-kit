@@ -67,7 +67,9 @@ export function cubicPointAt(start, c1, c2, end, t = 0.5) {
  * - bend 沿弦法线平移两个控制点，双向边分别反向调用即得到对称两条弧线。
  */
 export function routeCanvasPortEdge(from, to, options = {}) {
-    const { sourcePort, targetPort } = nearestCanvasPorts(from, to);
+    const nearest = nearestCanvasPorts(from, to);
+    const sourcePort = options.sourcePort ?? nearest.sourcePort;
+    const targetPort = options.targetPort ?? nearest.targetPort;
     const start = canvasPortAnchor(from, sourcePort);
     const end = canvasPortAnchor(to, targetPort);
     const chordX = end.x - start.x;

@@ -1,6 +1,6 @@
 {
   "name": "@huihuangex/canvas-vue",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "type": "module",
   "description": "canvas-kit Vue 3 画布壳，底层使用 @xyflow/vue",

@@ -68,6 +68,18 @@ describe('routeCanvasPortEdge 公共路径生成', () => {
         expect(route.path).toBe('M 50 60 C 50 60, 70 220, 70 220');
     });
 
+    it('固定端口优先于最近端口：纵向远距离父子节点可强制右→左', () => {
+        const from = rect(0, 0);
+        const to = rect(200, 400);
+        expect(nearestCanvasPorts(from, to)).toEqual({ sourcePort: 'bottom', targetPort: 'top' });
+        const route = routeCanvasPortEdge(from, to, { sourcePort: 'right', targetPort: 'left' });
+        expect(route.sourcePort).toBe('right');
+        expect(route.targetPort).toBe('left');
+        expect(route.start).toEqual({ x: 100, y: 30 });
+        expect(route.end).toEqual({ x: 200, y: 430 });
+        expect(route.vertical).toBe(false);
+    });
+
     it('双向边同一 bend 反向调用得到弦两侧对称弧线', () => {
         const from = rect(0, 0);
         const to = rect(300, 0);
